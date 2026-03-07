@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POCC</title>
+  <script
+    src="https://js.sentry-cdn.com/34b49b0e48dc786c76337185b6e373df.min.js"
+    crossorigin="anonymous"
+  ></script>
+</head>
+<body>
+  <h2>Session expired</h2>
+
+  <input type="text" id="userInput" placeholder="Enter a message" />
+  <button id="send">Send</button>
+
+  <div id="output"></div>
+
+  <script>
+    // Fix: use textContent instead of innerHTML to prevent HTML injection.
+    // Previously the code did:
+    //   document.getElementById('output').innerHTML = userInput;
+    // which allowed arbitrary HTML (and script) to be injected by an attacker.
+    document.getElementById('send').onclick = function () {
+      var userInput = document.getElementById('userInput').value;
+
+      // SAFE: textContent treats the value as plain text, never as markup.
+      document.getElementById('output').textContent = userInput;
+    };
+  </script>
+</body>
+</html>
